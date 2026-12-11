@@ -10,7 +10,7 @@
 
 - **全新电脑、没装过 Claude 也没改坏过代理？** 直接跳过本篇，去 [02 · VPS 与节点配置](./02-network.md)。
 - **旧设备重来或留过中转 / 代理设置？** 按下面挑对应的节清干净，具体检查和删除都交给 Agent，动手前会先备份。
-- **清完先别登 Claude**，等第 3 篇网络验收过了再登。
+- **清完先别登 Claude**，等第 3 篇网络验收过了再登。Anthropic 不公开风控规则，教程按官方红线、工程机制与社区踩坑经验整理，目标是减少暴露与误伤，不保证 100% 不封。
 
 <a id="prerequisites"></a>
 
@@ -160,17 +160,21 @@ brew config | grep -i proxy
 
 ## 04 · 清理 Claude 本地数据
 
-想从干净状态重新开始，就把 Claude 桌面端、Claude Code 和浏览器留在本机的数据清一遍。删除只改本机，删不掉服务端记录；不清这些数据会不会出问题目前没有明确证据。
+**不要用 Claude Code 自身来执行本节的清理任务。**请换 Codex 或其他本地 Agent 执行，或按清单手动清理，以免边运行边删自身状态文件导致清理不全或写回旧标识。
 
-- **会清掉**：登录凭据（含钥匙串）、设备标识、缓存、日志、旧备份，以及浏览器里的 Claude 站点数据。
+换号重开或想从干净状态开始时，推荐把 Claude 桌面端、Claude Code 和浏览器留在本机的数据清一遍，防止旧登录凭据、旧设备标识和 Stripe 缓存与新号串用。清理只改本机，删不掉服务端记录。
+
+- **会清掉**：登录凭据（含 macOS 钥匙串、Windows 凭据管理器、`~/.config/claude-code` 以及环境变量里残留的 `ANTHROPIC_*` / `CLAUDE_*`）、设备标识、缓存、日志、旧备份，以及浏览器里的 Claude 与 `stripe.com` 站点数据（清理 Stripe Link 缓存，如其他网站依赖 Stripe Link 可按需跳过）。
 - **不会丢**：会话历史默认保留由你决定；skills、插件和 `CLAUDE.md` 不动；`~/.claude.json` 备份后删除，之后只把 `mcpServers` 加回。
 
-交给 Agent 列出并清理 Claude 本地数据 先只读列出并备份，等你确认再删
+交给 Agent 列出并清理 Claude 本地数据 用 Codex 或其他本地 Agent 执行，先只读列出并备份，等你确认再删
 
 <details>
 <summary>查看完整指令</summary>
 
 ```
+注意：不要用 Claude Code 自身来执行本节的清理任务，请改用 Codex 或其他本地 Agent，或手动执行。
+
 按下面的清单清理这台电脑上 Claude 的本地数据，先只读列出，不要删：
 1. 清单按 macOS 写；Windows、Linux 换成对应的位置，清单里已经给了主要的对应路径。
 2. 动手前完全退出 Claude 桌面端（包括它的辅助进程）和所有 Claude Code 进程，确认没有残留进程再继续；不要关终端和其他应用。
@@ -183,13 +187,15 @@ brew config | grep -i proxy
 
 清单如下：
 # 1. 登录凭据与账号标识
-钥匙串：服务名为 Claude Code-credentials、以 Claude Code-credentials- 开头、Claude Safe Storage（桌面端用来加密本地登录数据的密钥）的条目
+钥匙串（macOS）：服务名为 Claude Code-credentials、以 Claude Code-credentials- 开头、Claude Safe Storage（桌面端用来加密本地登录数据的密钥）的条目
 钥匙串检查命令（只显示服务名和账户名，不显示密码）：
 security find-generic-password -s "Claude Code-credentials" 2>/dev/null | grep -E '"svce"|"acct"'
 security dump-keychain 2>/dev/null | grep -iE '"svce".*(claude|anthropic)'
+Windows 凭据管理器（Credential Manager）：所有名称或目标含 claude、anthropic 的凭据条目（可用 cmdkey /list 列出）
 ~/.claude/.credentials.json（Linux、Windows 上 Claude Code 的登录凭据）
+~/.config/claude-code（部分版本或系统上的 Claude Code 配置目录）
 ~/.claude/settings.json、~/.claude/settings.local.json：env 里有 CLAUDE_CODE_OAUTH_TOKEN、ANTHROPIC_API_KEY、ANTHROPIC_AUTH_TOKEN 这类登录凭据，或者设了 apiKeyHelper 的，备份后整个文件删掉
-shell 启动文件（~/.zshrc、~/.zprofile、~/.zshenv、~/.bashrc、~/.bash_profile、~/.profile）和当前环境变量里的同类凭据：CLAUDE_CODE_OAUTH_TOKEN、ANTHROPIC_API_KEY、ANTHROPIC_AUTH_TOKEN
+shell 启动文件（~/.zshrc、~/.zprofile、~/.zshenv、~/.bashrc、~/.bash_profile、~/.profile）和当前环境变量里所有 ANTHROPIC_* 与 CLAUDE_* 残留项（重点核对 CLAUDE_CODE_OAUTH_TOKEN、ANTHROPIC_API_KEY、ANTHROPIC_AUTH_TOKEN、ANTHROPIC_BASE_URL 等，只列键名不显示值）
 ~/.claude/.user-id、~/.claude/.machine-id
 ~/.claude.json（在 ~/.claude 文件夹外面，存着账号信息、用户级 MCP 配置和各项目设置）：备份后整个删掉，Claude Code 下次启动会重新生成
 # 2. 桌面端设备标识
@@ -223,14 +229,14 @@ skills、plugins、hooks 目录、commands、CLAUDE.md，以及项目目录里�
 
 </details>
 
-交给 Agent 清理所有浏览器里的 Claude 站点数据 不碰其他网站的登录状态
+交给 Agent 清理所有浏览器里的 Claude 与 Stripe 站点数据 不碰其他网站的登录状态；新建浏览器资料时不要重登旧号关联的 Google 账号
 
 <details>
 <summary>查看完整指令</summary>
 
 ```
-清掉这台电脑上所有浏览器里 Claude 相关的站点数据：
-1. 网站范围：claude.ai、claude.com、anthropic.com 及它们的子域名；数据包括 Cookie、Local Storage、IndexedDB、缓存和 Service Worker。
+清掉这台电脑上所有浏览器里 Claude 与 Stripe 相关的站点数据：
+1. 网站范围：claude.ai、claude.com、anthropic.com、stripe.com 及它们的子域名；数据包括 Cookie、Local Storage、IndexedDB、缓存和 Service Worker。清理 stripe.com 可一并清掉 Stripe Link 缓存，但如果我平时在其他网站依赖 Stripe Link 自动填卡，动手前先问我是否跳过 stripe.com。
 2. 先列出我装了哪些浏览器，以及每个浏览器有几个个人资料，每个资料都要清。
 3. 动手前让我先关掉对应的浏览器。能用命令安全清理的直接清；需要额外权限或只能在设置里删的（例如 Safari），告诉我在浏览器设置里怎么手动删。
 4. 只清这几个网站的数据，不要动其他网站的登录。
@@ -239,7 +245,7 @@ skills、plugins、hooks 目录、commands、CLAUDE.md，以及项目目录里�
 
 </details>
 
-**怎么算过：**Agent 复查清单确认要删的已清空、要留的都在。删完先别急着登录，等[分流篇验收](./03-routing.md#check)通过再登；新号第一次登录后，只从备份把 `mcpServers` 加回新生成的 `~/.claude.json`，账号信息、项目设置和首次向导都别恢复，再检查一下 MCP 和 skills 能否正常用。被删掉的 settings 文件按[第 03 节](#proxy-leftover)方式加回。
+**怎么算过：**Agent 复查清单确认要删的已清空、要留的都在。删完先别急着登录，等[分流篇验收](./03-routing.md#check)通过再登；如果同时新建浏览器资料，**不要重登被封账号关联的旧 Google 账号**。新号第一次登录后，只从备份把 `mcpServers` 加回新生成的 `~/.claude.json`，账号信息、项目设置和首次向导都别恢复，再检查一下 MCP 和 skills 能否正常用。被删掉的 settings 文件按[第 03 节](#proxy-leftover)方式加回。
 
 <a id="dns-cache"></a>
 
@@ -285,7 +291,7 @@ skills、plugins、hooks 目录、commands、CLAUDE.md，以及项目目录里�
 
 **怎么算过：**确认清理后复扫一遍，除你保留的资料外结果为空。等[分流篇验收](./03-routing.md#check)通过后再登录；如果重新删过 `~/.claude.json`，照[第 04 节](#claude-data)只恢复 `mcpServers`。
 
-删本地数据解除不了账号限制，收到停用通知先保存截图，直接看[申诉与退款指引](./07-appeal.md)。封过号的电脑是否必须重装或更换，目前没有明确证据。
+封过号的电脑不必重装系统或换硬件，按本篇清理干净即可（反例见下方证据框）。删本地数据解除不了已有账号限制，收到停用通知先保存截图，直接看[申诉与退款指引](./07-appeal.md)。
 
 <details>
 <summary>没有明确证据封过号的电脑要换掉</summary>
@@ -324,3 +330,5 @@ skills、plugins、hooks 目录、commands、CLAUDE.md，以及项目目录里�
   依据：编辑说明[Luca 的注册与环境排查记录](https://x.com/Luca23Max/status/2106770214809640996) [Claude 活跃会话管理](https://support.claude.com/en/articles/13124001-managing-your-active-sessions) [Claude Code 网络配置](https://code.claude.com/docs/en/network-config)
 
   </details>
+
+[步骤有误或过期？去 GitHub 公开仓反馈](https://github.com/claude403-com/claude403/issues/new/choose)

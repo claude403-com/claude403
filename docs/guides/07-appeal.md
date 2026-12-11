@@ -11,14 +11,15 @@
 - **先别乱切节点、别急着开新号**，先确认不是限额或普通验证。
 - **按顺序办完 4 件事**（每件互相独立，做完一件不会自动替你办其他件）：[01 验网留证](#banned) → [02 导出数据](#appeal-export) → [03 提交申诉](#appeal-entry) → [05 取消续费](#appeal-cancel) & [06 按渠道退款](#appeal-refund)。
 - **打算重开新号**：先看 [07 · 之后](#appeal-after)，避开被封账号用过的资料和环境。
+- **边界说明**：Anthropic 不公开复核细则，申诉推翻率不高、商店退款由平台审定，本篇按官方流程与社区实操整理，帮你把能办的事按顺序办稳。
 
 <a id="banned"></a>
 
 ## 01 · 先别乱动
 
-1. **登录前先验网**：回[分流验收](./03-routing.md#check)测一遍，没过先按[排查](./03-routing.md#troubleshoot)修好。导出和申诉都要登录被封号，先排除网络变量（出口干净是不是申诉前提没有明确证据）。
+1. **登录前先验网（推荐照做）**：回[分流验收](./03-routing.md#check)测一遍，没过先按[排查](./03-routing.md#troubleshoot)修好。导出和申诉都要登录被封号，先排除网络变量。
 2. **截全图留证**：把封号邮件、受限页面、订阅状态、付款记录和订单号全截下来，记下首次看到提示的日期、时间和时区。
-3. **一次修稳、别反复折腾**：网络一次修到位，别来回切节点或换设备猛登（会不会加重没有明确证据，但越折腾越难还原经过）；所有事办完前先别急着开新号。
+3. **一次修稳、别反复折腾**：网络一次修到位，别来回切节点或换设备猛登，否则越折腾越难还原经过；所有事办完前先别急着开新号。
 
 ### 先分清状态再下手
 
@@ -51,7 +52,7 @@
 
 **入口：**先用被封账号登录，再打开 [claude.ai/restricted](https://claude.ai/restricted)（不登录打不开）。同一件事提交一次就行，结果会发到账号邮箱。
 
-表单里主要填两栏：**What do you use your account for?**（平时拿来做什么）和 **Anything else we should know?**（申诉重点写这里）。写作记住五条（方便审核核对，哪种语气或模板更容易过目前没有明确证据）：
+表单里主要填两栏：**What do you use your account for?**（平时拿来做什么）和 **Anything else we should know?**（申诉重点写这里）。按下面四条写清事实，方便审核核对（不同语气与篇幅均有恢复个案，见下方证据框）：
 
 - **只摆可核对的事实**：账号邮箱、首次看到提示的时间（带时区）、提示原文、平时用的产品（网页 / 桌面端 / Claude Code）以及被封前正在做什么。
 - **不知道原因就直说不知道**：不猜不编，不写证明不了的声明（没依据就别写“一直在某地区使用”）。
@@ -72,7 +73,7 @@
 
 模板如下：
 # What do you use your account for?
-I use Claude mainly for [software development / writing / study]. I work on my own computer through [claude.ai / the desktop app / Claude Code], about [how often, e.g. most weekdays]. I am the only person who uses this account. I am on the [Pro / Max] plan, paid through [payment channel, e.g. the website / App Store / Google Play].
+I use Claude mainly for [software development / writing / study]. I work on my own computer through [claude.ai / the desktop app / Claude Code], about [how often, e.g. most weekdays]. I am the only person who uses this account. I am on the [Pro / Max / Ultra] plan, paid through [payment channel, e.g. the website / App Store / Google Play].
 
 # Anything else we should know?
 My account [account email] was suspended on [date, time, time zone]. The message I saw was: "[exact text of the notice]". Just before that, I was [what you were doing].
@@ -90,7 +91,7 @@ Thanks for taking the time to look into this.
 
 ```
 # What do you use your account for?
-I use Claude mainly for [software development / writing / study]. I work on my own computer through [claude.ai / the desktop app / Claude Code], about [how often, e.g. most weekdays]. I am the only person who uses this account. I am on the [Pro / Max] plan, paid through [payment channel, e.g. the website / App Store / Google Play].
+I use Claude mainly for [software development / writing / study]. I work on my own computer through [claude.ai / the desktop app / Claude Code], about [how often, e.g. most weekdays]. I am the only person who uses this account. I am on the [Pro / Max / Ultra] plan, paid through [payment channel, e.g. the website / App Store / Google Play].
 
 # Anything else we should know?
 My account [account email] was suspended on [date, time, time zone]. The message I saw was: "[exact text of the notice]". Just before that, I was [what you were doing].
@@ -142,7 +143,7 @@ Thanks for taking the time to look into this.
 - **周期不定**：快的 1 天多，慢的等 2 周，结果发账号邮箱。
 - **在原线程跟进，别重复开单**：直接回复结果邮件或在帮助中心原对话里接着写，另开新单只会更慢。
 - **放平预期**：按[官方透明度报告](https://www.anthropic.com/transparency/system-trust-reporting)，2026 年上半年封号约 1140 万、申诉约 39.8 万、推翻约 4.2 万（约十分之一），只是总体参考，不预测个案。
-- **被拒后**：有新的可核对事实再补交一次，没新信息别刷屏（隔几天重交能不能提高成功率没有明确证据）。
+- **被拒后**：有新的可核对事实再补交一次，没新信息别刷屏（详见下方证据框）。
 
 <details>
 <summary>没有明确证据被拒后隔几天再试，第二次可能成功</summary>
@@ -177,31 +178,100 @@ Thanks for taking the time to look into this.
 官方政策默认付款不退（除条款规定或法律要求外），能否退回取决于付款渠道：
 
 - **官网或桌面版**：还能进设置就点左下角名字 → 获取帮助（Get help）→ 发消息选 **Claude Refund Request**；登不上走[第 02 节](#appeal-export)帮助中心 **I can’t login** 入口（原邮箱收不到回信可换邮箱联系并抄送原邮箱）。
-- **App Store**：只有 Apple 能退，Claude 支持查不到。用付款时的 Apple 账号打开 [reportaproblem.apple.com](https://reportaproblem.apple.com/) → 请求退款，理由写简短事实即可（如 “My Claude account was suspended, so I can no longer use this subscription. Please refund this purchase.”）。马上申还是隔几天申没有对比数据，由 Apple 审定；按事实申请，别当常规手段（社区有申退后 Apple ID 受限的反馈）。
+- **App Store**：只有 Apple 能退，Claude 支持查不到。用付款时的 Apple 账号打开 [reportaproblem.apple.com](https://reportaproblem.apple.com/) → 请求退款，理由写简短事实即可（如 “My Claude account was suspended, so I can no longer use this subscription. Please refund this purchase.”）。获批与否由 Apple 审定；**获批后美区 PayPal 原路退回，礼品卡退回 Apple ID 余额**（如果不消费其他美区服务，礼品卡余额容易滞留）。按事实申请，别当常规手段（社区有申退后 Apple ID 受限的反馈）。
 - **Google Play**：付款 48 小时内直接在 Google Play 申请；超过 48 小时找 Anthropic 支持，失效订阅提供 Google Play 邮箱或收据上 `GPA` 开头的订单号。
 
-**别先找银行拒付：**走银行拒付期间，争议结束前官方支持没法处理退款；拒付是否连累后续用卡没有明确证据。
+**别先找银行拒付：**走银行拒付期间，争议结束前官方支持没法处理退款，且社区有拒付连带影响后续用卡或支付身份的反馈。
 
 <a id="appeal-after"></a>
 
 ## 07 · 之后：如果打算重新开始 重开必看
 
-申诉失败、决定重开新号时，下面 8 项别沿用旧号用过的（沿用会不会必然关联旧号没有明确证据，但它们都能指向同一个人）：
+申诉失败、决定重开新号时，下面 8 项都会直接或间接指向旧账号，**推荐全部隔离**：
 
 - **邮箱和 Google 账号**：换新的、自己长期掌控的（见[准备邮箱](./05-account.md#email-recovery)）。
 - **手机号**：换新的可长期收短信的号（见[准备手机号](./05-account.md#phone-verification)）。
 - **付款卡与支付钱包**（含 PayPal）：换没给旧号付过款的卡。
-- **应用商店账号**（App Store / Google Play）：旧号走商店订的，不复用同一个商店账号。
+- **应用商店账号**（App Store / Google Play）：旧号走商店订的，不复用同一个商店账号（同一 Apple ID 也不能同时挂两份 Claude 订阅，社区复用结果见账号篇证据框）。
 - **证件**：旧号做过 KYC 的同一份证件能认出是同一个人；证件只能用本人真实证件，绝不借别人的（见[证件验证](./05-account.md#persona)）。
-- **浏览器资料和 Cookie**：新建一份干净的浏览器资料。
-- **电脑本地残留**：按第一篇[开始前：基础准备](./01-clean-start.md)清干净客户端数据与钥匙串。
-- **出口 IP**：原 VPS 直出可按[第二篇 04 节](./02-network.md#stability)套一层住宅出口（VPS 不用换）；原本就用住宅的找商家换新 IP。换完按新出口城市对一遍[时区和语言](./04-locale-privacy.md)，再从[网络验收](./03-routing.md#check)重走一遍。
+- **浏览器资料和 Cookie**：新建一份干净的原版浏览器资料，不要重登被封账号关联的旧 Google 账号。
+- **电脑本地残留**：按第一篇[开始前：基础准备](./01-clean-start.md)用 Codex 清干净客户端数据、钥匙串与 `stripe.com` 站点数据（不要用 Claude Code 清理自己）。
+- **出口 IP**：出过封号的机房 VPS 出口 IP 不要原样复用，找商家换 IP 或按[第二篇 04 节](./02-network.md#stability)套一层住宅出口；原本就用住宅的找商家换新 IP。换完按需核对[时区和语言](./04-locale-privacy.md)，再从[网络验收](./03-routing.md#check)重走一遍。
 
 每次的通知邮件和日期留好。想看别人的申诉和退款经历，去案例库按申诉结果筛选，点进详情看退款记录（个案仅供参考）。
 
 - [进入案例库](https://claude403.com/cases/)
 - [回到：看懂封号提示](./notice.md)
 - [常见问题](../faq.md)
+
+<a id="appeal-samples"></a>
+
+<a id="appeal-samples-heading"></a>
+
+## 公开记录对照样本（申诉与退款）
+
+以下精选 12 条样本来自 2026 年 6–10 月公开记录归档，覆盖申诉成功、申诉失败及不同渠道退款经过，存在主动分享偏差，仅供过程参考。
+
+- 被封后恢复申诉成功
+
+  > 昨天让muse试着申诉了一下，没想到竟然真的解封了！
+
+  2026-10-26 · X[查看完整记录](https://claude403.com/cases/C001224/)
+- 被封后恢复申诉成功
+
+  > Claude封号竟然申诉成功了，我就说了下我没蒸馏数据，就给我账号恢复了
+
+  2026-10-25 · X[查看完整记录](https://claude403.com/cases/C001211/)
+- 被封后恢复申诉成功
+
+  > 我之前被封的帐号竟然申诉回来了
+
+  2026-10-25 · X[查看完整记录](https://claude403.com/cases/C001182/)
+- 被封申诉失败未退款
+
+  > I appealed and was rejected.
+
+  2026-10-29 · Reddit[查看完整记录](https://claude403.com/cases/C001338/)
+- 被封申诉失败退款处理中
+
+  > 我申诉了，已经收到回复了，说申诉无效了。
+
+  2026-10-29 · V2EX[查看完整记录](https://claude403.com/cases/C001344/)
+- 被封申诉失败
+
+  > 申诉又改口说 Usage Policy——前后理由都不一样
+
+  2026-10-27 · X[查看完整记录](https://claude403.com/cases/C001293/)
+- 被封App Store · 已退款
+
+  > 申请了退款，apple 退了以后
+
+  2026-10-27 · X[查看完整记录](https://claude403.com/cases/C001278/)
+- 被封App Store · 未退款
+
+  > 刚才收到第二次的最终决定：不符合退款条件。
+
+  2026-10-23 · X[查看完整记录](https://claude403.com/cases/C001118/)
+- 被封App Store · 已退款
+
+  > appstore申诉要回来60刀
+
+  2026-10-16 · X[查看完整记录](https://claude403.com/cases/C000471/)
+- 被封申诉失败官网 · 未退款
+
+  > 再发第二封邮件跟AI来battle的时候，会直接给你回复邮件说如果没有新的材料这次结束了。
+
+  2026-10-28 · X[查看完整记录](https://claude403.com/cases/C001319/)
+- 被封已申诉结果未知Google Play · 已退款
+
+  > I managed to get a refund through the Google Play Store
+
+  2026-10-28 · Reddit[查看完整记录](https://claude403.com/cases/C001306/)
+- 被封官网 · 已退款
+
+  > 为我上个被封的号向 Anthropic 申诉退款之后，终于成功啦
+
+  2026-10-22 · X[查看完整记录](https://claude403.com/cases/C001107/)
 
 <a id="related-faq-heading"></a>
 
@@ -210,7 +280,7 @@ Thanks for taking the time to look into this.
 - <details>
   <summary>被封后还能导出历史数据吗？</summary>
 
-  可以试试。按官方说明，因违反使用政策被封的 Free、Pro、Max 账号仍可以登录导出数据或删除账号，入口就在申诉表单同一个页面里。不过能导出的范围可能受限。
+  可以试试。按官方说明，因违反使用政策被封的 Free、Pro、Max、Ultra 账号仍可以登录导出数据或删除账号，入口就在申诉表单同一个页面里。不过能导出的范围可能受限。
 
   [去常见问题页看这一条](../faq.md#faq-export)
 
@@ -280,10 +350,12 @@ Thanks for taking the time to look into this.
 - <details>
   <summary>被封后能退款吗？</summary>
 
-  一般不退，具体能不能退取决于付款渠道。官方退款说明写明，除了条款规定或法律要求之外，付款不退。官网订阅可以在帮助菜单里查退款资格，要是进不了设置，就去帮助中心的消息窗口选 I can’t login。App Store 买的只能向 Apple 申请。Google Play 买的，付款后 48 小时内可以直接在 Google Play 申请，超过 48 小时再找 Anthropic 支持核查。收到退款邮件、取消续费和钱到账，这三件事要分别确认。
+  一般不退，具体能不能退取决于付款渠道。官方退款说明写明，除了条款规定或法律要求之外，付款不退。官网订阅可以在帮助菜单里查退款资格，要是进不了设置，就去帮助中心的消息窗口选 I can’t login。App Store 买的只能向 Apple 申请，获批后美区 PayPal 原路退回，礼品卡退回 Apple ID 余额。Google Play 买的，付款后 48 小时内可以直接在 Google Play 申请，超过 48 小时再找 Anthropic 支持核查。收到退款邮件、取消续费和钱到账，这三件事要分别确认。
 
   [去常见问题页看这一条](../faq.md#faq-refund-auto)
 
   依据：官方说明[官方退款说明](https://support.claude.com/en/articles/12386328-request-a-refund-for-a-paid-claude-plan)
 
   </details>
+
+[步骤有误或过期？去 GitHub 公开仓反馈](https://github.com/claude403-com/claude403/issues/new/choose)

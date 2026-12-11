@@ -96,11 +96,13 @@ brew config | grep -i proxy
 
 被整个删掉的 `~/.claude/settings.json`、`~/.claude/settings.local.json`，告诉读者：里面权限、hooks、模型这类自己要的设置，等第 5 步验收通过后照备份手动加回；env 里的代理、中转地址、登录凭据和 apiKeyHelper 不加回。
 
-## 3. 清理 Claude 本地数据（可选）
+## 3. 清理 Claude 本地数据（换号重开推荐照做）
 
-先问读者要不要从干净状态重新开始，要的才做。不清这些本地数据会不会出问题，没有明确证据。删除只改本机，删不掉服务器上的账号或设备记录。
+先问读者要不要从干净状态重新开始，要的才做。**不要用 Claude Code 自身来执行本节清理任务**（请改用 Codex 或其他本地 Agent，或手动执行）。清理可防止旧登录凭据、旧设备标识、`~/.config/claude-code`、`ANTHROPIC_*` / `CLAUDE_*` 环境变量、Windows 凭据管理器条目及 Stripe Link 缓存与新号串用；删除只改本机，删不掉服务器上的账号记录。
 
 ```text
+注意：不要用 Claude Code 自身来执行本节的清理任务，请改用 Codex 或其他本地 Agent，或手动执行。
+
 按下面的清单清理这台电脑上 Claude 的本地数据，先只读列出，不要删：
 1. 清单按 macOS 写；Windows、Linux 换成对应的位置，清单里已经给了主要的对应路径。
 2. 动手前完全退出 Claude 桌面端（包括它的辅助进程）和所有 Claude Code 进程，确认没有残留进程再继续；不要关终端和其他应用。
@@ -113,13 +115,15 @@ brew config | grep -i proxy
 
 清单如下：
 # 1. 登录凭据与账号标识
-钥匙串：服务名为 Claude Code-credentials、以 Claude Code-credentials- 开头、Claude Safe Storage（桌面端用来加密本地登录数据的密钥）的条目
+钥匙串（macOS）：服务名为 Claude Code-credentials、以 Claude Code-credentials- 开头、Claude Safe Storage（桌面端用来加密本地登录数据的密钥）的条目
 钥匙串检查命令（只显示服务名和账户名，不显示密码）：
 security find-generic-password -s "Claude Code-credentials" 2>/dev/null | grep -E '"svce"|"acct"'
 security dump-keychain 2>/dev/null | grep -iE '"svce".*(claude|anthropic)'
+Windows 凭据管理器（Credential Manager）：所有名称或目标含 claude、anthropic 的凭据条目（可用 cmdkey /list 列出）
 ~/.claude/.credentials.json（Linux、Windows 上 Claude Code 的登录凭据）
+~/.config/claude-code（部分版本或系统上的 Claude Code 配置目录）
 ~/.claude/settings.json、~/.claude/settings.local.json：env 里有 CLAUDE_CODE_OAUTH_TOKEN、ANTHROPIC_API_KEY、ANTHROPIC_AUTH_TOKEN 这类登录凭据，或者设了 apiKeyHelper 的，备份后整个文件删掉
-shell 启动文件（~/.zshrc、~/.zprofile、~/.zshenv、~/.bashrc、~/.bash_profile、~/.profile）和当前环境变量里的同类凭据：CLAUDE_CODE_OAUTH_TOKEN、ANTHROPIC_API_KEY、ANTHROPIC_AUTH_TOKEN
+shell 启动文件（~/.zshrc、~/.zprofile、~/.zshenv、~/.bashrc、~/.bash_profile、~/.profile）和当前环境变量里所有 ANTHROPIC_* 与 CLAUDE_* 残留项（重点核对 CLAUDE_CODE_OAUTH_TOKEN、ANTHROPIC_API_KEY、ANTHROPIC_AUTH_TOKEN、ANTHROPIC_BASE_URL 等，只列键名不显示值）
 ~/.claude/.user-id、~/.claude/.machine-id
 ~/.claude.json（在 ~/.claude 文件夹外面，存着账号信息、用户级 MCP 配置和各项目设置）：备份后整个删掉，Claude Code 下次启动会重新生成
 # 2. 桌面端设备标识
@@ -151,11 +155,11 @@ skills、plugins、hooks 目录、commands、CLAUDE.md，以及项目目录里�
 用户级 MCP 配置在 ~/.claude.json 里，随它一起删掉，新账号登录后只从备份加回 mcpServers
 ```
 
-读者想让浏览器也回到没登录的状态的，再做这段：
+读者想让浏览器也回到没登录的状态（含 `stripe.com` 与 Stripe Link 缓存），再做这段；如果同时新建浏览器资料，提醒读者不要重登被封账号关联的旧 Google 账号：
 
 ```text
-清掉这台电脑上所有浏览器里 Claude 相关的站点数据：
-1. 网站范围：claude.ai、claude.com、anthropic.com 及它们的子域名；数据包括 Cookie、Local Storage、IndexedDB、缓存和 Service Worker。
+清掉这台电脑上所有浏览器里 Claude 与 Stripe 相关的站点数据：
+1. 网站范围：claude.ai、claude.com、anthropic.com、stripe.com 及它们的子域名；数据包括 Cookie、Local Storage、IndexedDB、缓存和 Service Worker。清理 stripe.com 可一并清掉 Stripe Link 缓存，但如果我平时在其他网站依赖 Stripe Link 自动填卡，动手前先问我是否跳过 stripe.com。
 2. 先列出我装了哪些浏览器，以及每个浏览器有几个个人资料，每个资料都要清。
 3. 动手前让我先关掉对应的浏览器。能用命令安全清理的直接清；需要额外权限或只能在设置里删的（例如 Safari），告诉我在浏览器设置里怎么手动删。
 4. 只清这几个网站的数据，不要动其他网站的登录。

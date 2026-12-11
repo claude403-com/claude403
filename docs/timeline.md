@@ -2,6 +2,27 @@
 
 Anthropic 官方发文按发布日期从新到旧排列。社区一手自述、恢复个案和员工公开回应按时间归在最近的前一条官方发文下。日期按北京时间计算。官方数字按原文和统计期记录。可对照[在线时间线](https://claude403.com/timeline/)。
 
+<a id="2026-10-12-distillation-defenses"></a>
+
+<a id="official-2026-10-12-distillation-defenses"></a>
+
+## 官方升级反蒸馏防御：封禁数万关联账号，称可将收割数据减少 90%–99%
+
+2026-10-12 · 新闻公告
+
+[Anthropic · Strengthening our defenses against distillation attacks](https://www.anthropic.com/news/distillation-defenses)
+
+### 要点
+
+- 披露新的多层反蒸馏防御后，早期评估显示蒸馏者可收割的数据减少约 90%–99%，推理链路提取量下降一个到两个数量级。
+- 部署两阶段分类器（官方称误报率低于 0.1%，覆盖 Sonnet 5.5、Opus 5/5.5、Fable 5/5.1），并针对 2026 年 8 月 31 日及之后新建的 API 账号启用 preserved thinking 限制修改历史上下文。
+- 称已封禁数万个与蒸馏活动相关的账号，往往在账号开始蒸馏活动后不到两小时内执行封禁。
+
+### 口径边界
+
+- 公告聚焦工业级模型蒸馏与代理账号网络，未公布普通个人订阅账号的误伤或封禁数字。
+- 90%–99% 降幅与低于 0.1% 误报率均为 Anthropic 单方披露数据，未经独立核实。
+
 <a id="2026-10-08-usage-policy"></a>
 
 <a id="official-2026-10-08-usage-policy"></a>
@@ -12,7 +33,7 @@ Anthropic 官方发文按发布日期从新到旧排列。社区一手自述、�
 
 [Anthropic · 2026 Usage Policy update](https://www.anthropic.com/news/2026-usage-policy-update)
 
-官方写明 2026 年 11 月 12 日起生效。
+官方写明于 2026 年 11 月 12 日正式生效（现已生效）。
 
 ### 要点
 
@@ -370,6 +391,26 @@ Claude Code 员工 Thariq（X 账号 @trq212）连发了两帖。他说团队前
 帮助文章说，身份验证正在少数场景里推出，访问某些功能或遇到例行平台完整性检查时可能出现。证件和自拍由 Persona 保存。验证失败可以在流程里重试，还不行可以通过帮助表单联系官方。
 
 页面显示 August 11, 2026，未标明是发布日期还是更新日期。
+
+<a id="ref-claude-pricing-plans"></a>
+
+### 个人订阅方案调整为 Pro、Max 与 Ultra，已验证 Ultra 账号取消 5 小时限额
+
+[Claude 官网 · Plans & pricing](https://claude.com/pricing)
+
+定价页列出 Pro（$20/月）、Max（$100/月，5 倍 Pro 用量，含 $100 月度 API 额度）与 Ultra（$200/月，10 倍 Pro 每周用量，含 $200 月度 API 额度）；脚注注明已验证账号的 Ultra 方案取消 5 小时限额，仅按每周总量控制。
+
+页面未标修订日期，本站于 2026-12-11 核对。
+
+<a id="ref-cyber-verification-program"></a>
+
+### 安全与生命科学专业研究者可申请官方验证通道
+
+[Anthropic · Expanding the Cyber Verification Program](https://www.anthropic.com/news/cyber-verification-program)
+
+官方说明合规防御安全研究与生命科学团队可通过验证门户申请分级访问权限，以减少高敏正当研究场景触发安全拦截。
+
+公告发布于 2026-10-06，属专项研究通道说明，不并入封号主线。
 
 ## 怎么读这条时间线
 

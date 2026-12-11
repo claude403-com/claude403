@@ -11,6 +11,7 @@
 - **两条底线**：[01 只用官方客户端](#official-client)（第三方工具走 Console API Key），装好 Claude Code 后跑一次 [02 配置核对](#config)，防残留环境变量覆盖订阅登录。
 - **按需参考**：[03 关可选上报](#telemetry-settings)（看清副作用再选）、[04 用量节奏](#usage)。
 - **遇到报错先查表**：直接跳 [05 · 报错先分清](#errors)，别把限额或网络报错错当成封号。
+- **边界说明**：Anthropic 不公开风控规则，本篇按官方合规红线、工程排障与社区经验整理，目标是减少误触与误判，不保证 100% 不封。
 
 <a id="official-client"></a>
 
@@ -24,7 +25,7 @@
 - 用 browser-use、Playwright 等浏览器自动化去操作 `claude.ai`（真要跑自动化直接用 Claude Code 或 API Key）。
 - 用魔改客户端、改过的二进制文件、带设备指纹伪装的环境管理器，或号称“免登录 / 共享额度”的脚本。
 
-不接第三方主要是官方合规页明令禁止（禁止代收、保存或转发 `claude.ai` 登录凭据和订阅请求），不是一接就立刻封；它是不是封号最多的目前没有明确证据。
+**必须做到：**官方合规页明令禁止第三方代收、保存或转发 `claude.ai` 登录凭据和订阅请求，这是明确的服务条款红线（社区虽有长期接第三方未封的反例见下方证据框，但未封不代表合规）。
 
 ### 第三方工具与凭据安全
 
@@ -64,8 +65,8 @@
 帮我核对 Claude Code 的登录和配置。先只读检查，把结果报告给我，等我确认再改：
 1. Claude Code 的版本和安装方式，是不是用官方安装脚本装的。不是的话，告诉我怎么换成官方版本。
 2. 运行 claude auth status（当前版本的命令不同，就用对应的命令）：登录方式应是 claude.ai 账号的订阅登录，不是 Console 的 API Key；告诉我订阅类型。
-3. 查有没有 ANTHROPIC_BASE_URL、ANTHROPIC_API_KEY、ANTHROPIC_AUTH_TOKEN、模型映射这类会改变请求去向或认证方式的设置。范围：当前环境变量、shell 启动文件、~/.claude/settings.json，以及我各个项目里的 .claude/settings.json 和 .claude/settings.local.json（项目放在哪不确定就先问我）。再看有没有装切换 Claude Code 后端的工具，装了的话是不是切在官方。
-4. 确认也没有 HTTPS_PROXY、HTTP_PROXY、ALL_PROXY：网络已经由代理客户端的 TUN 接管，不需要这些变量。例外：我按分流篇「代理断开时不让 Claude 直连」那一节，有意只给 Claude Code 设了指向本机代理端口的变量，这种保留，在报告里注明在哪设的、指向哪个端口。
+3. 查有没有 ANTHROPIC_BASE_URL、ANTHROPIC_API_KEY、ANTHROPIC_AUTH_TOKEN、模型映射这类会改变请求去向或认证方式的设置，以及残留的 NODE_TLS_REJECT_UNAUTHORIZED（容易引发 TLS 报错或 ECONNRESET）。范围：当前环境变量、shell 启动文件、~/.claude/settings.json，以及我各个项目里的 .claude/settings.json 和 .claude/settings.local.json（项目放在哪不确定就先问我）。再看有没有装切换 Claude Code 后端的工具，装了的话是不是切在官方。
+4. 确认也没有 HTTPS_PROXY、HTTP_PROXY、ALL_PROXY：网络已经由代理客户端的 TUN 接管，不需要这些变量。例外：我按分流篇「代理断开时不让 Claude 直连」那一节，有意只给 Claude Code 设了指向本机代理端口的变量，这种保留，在报告里注明在哪设的、指向哪个端口。同时核对代理客户端的直连/Bypass 白名单已放行 localhost、127.0.0.1 和 ::1，防止浏览器 OAuth 登录回调被代理劫持导致终端一直卡住。
 5. 输出里的密钥和令牌一律打码，只显示前后几位。
 6. 有问题的逐项列出来，等我确认。改之前先备份，改完新开一个终端再查一遍，应该全部干净。
 ```
@@ -125,12 +126,28 @@ Claude Code 默认上报使用指标和错误报告，按意愿决定关哪几�
 
 ## 04 · 用量节奏 参考
 
-- **每周额度留点余量**（社区经验，“变黄就停”只是习惯，颜色和百分比都不是官方安全线）。
-- **别开一排终端高并发硬跑或 24 小时无人值守连跑**（社区稳妥做法；额度用满、高并发或连跑会不会封均无明确证据）。
+个人付费方案现分为 **Pro（$20/月）**、**Max（$100/月，原 Max 5x）** 与 **Ultra（$200/月，原 Max 20x）**。按官方定价页，已验证的 Ultra 账号取消 5 小时限额，仅按每周总量控制，可在 `Settings → Usage` 核对是否还有 `Current session` 栏。
+
+- **每周额度留点余量（推荐照做）**：“变黄就停”是社区稳妥习惯，颜色和百分比都不是官方安全线。
+- **别开一排终端高并发硬跑或 24 小时无人值守连跑**：正常人工交互节奏更省额度，也不易触发异常行为检测（用量反例见下方证据框）。
 - **碰到 429 或限额先停手**：限额不是封号，等重置再用。
-- **别换号绕开限额**：网页、桌面端和 Claude Code 共用一份额度，使用政策明令禁止靠换号绕限。
+- **别换号绕开限额（必须做到）**：网页、桌面端和 Claude Code 共用一份额度，使用政策明令禁止靠换号绕限。
+- **领赠额或绑第三方账号在同环境操作**：领取官方赠送额度、免费重置，或绑定 GitHub 等第三方账号前，先确认在已验收的同一桌面环境中操作，避免手机端或不同出口混入造成异常。
 
 新号起步节奏见[新号节奏](./05-account.md#age)。
+
+<details>
+<summary>展开看：Claude Code 省额度 5 条建议 &amp; CLAUDE.md 克制写法</summary>
+
+1. **一事一会话**：切换不相关任务前执行 `/clear`，别让旧上下文滚雪球消耗 token。
+2. **长对话带指令压缩**：需要延续上下文时，用 `/compact` 并写明保留哪些结论和文件路径。
+3. **按任务切模型**：日常检索和简单改动用 `/model` 切轻量模型，复杂设计再切高档模型。
+4. **提问带精确位置**：给出具体文件路径与行号，减少 Agent 全仓库盲搜读文件。
+5. **大日志先本地截断**：先在终端用 `tail -n 60` 或过滤关键词再交给 Claude Code，别整份几千行日志直接贴进去。
+
+**`CLAUDE.md` 克制写法：**只写常用构建/测试命令、目录边界与项目硬约定，避免把长篇背景说明堆进每次请求都必读的上下文里。
+
+</details>
 
 <details>
 <summary>说法不一额度用满会封，留余量更安全</summary>
@@ -161,12 +178,15 @@ Claude Code 默认上报使用指标和错误报告，按意愿决定关哪几�
 | --- | --- | --- |
 | 五小时或每周限额提示 | 额度用完，不是封号 | 去 Claude 设置用量页看重置时间，先等着 |
 | 服务繁忙、系统错误 | 平台故障 | 看官方[服务状态页](https://status.claude.com/)，稍后再试 |
-| Claude Code 连不上、超时 | 网络或配置问题 | 回[分流验收](./03-routing.md#check)测一遍，没过看[排查](./03-routing.md#troubleshoot) |
+| Claude Code 连不上、超时或报 `ECONNRESET` / TLS 错误 | 网络、分流或残留环境变量问题 | 回[分流验收](./03-routing.md#check)测一遍，并按[第 02 节](#config)排查是否残留 `NODE_TLS_REJECT_UNAUTHORIZED`；没过看[排查](./03-routing.md#troubleshoot) |
+| Claude Code OAuth 登录浏览器授权后终端一直卡住 | 本地回调端口被代理劫持 | 检查代理客户端是否把 `localhost`、`127.0.0.1`、`::1` 放进直连/Bypass 白名单（见[分流排查](./03-routing.md#troubleshoot)） |
 | 403 / Forbidden | 拒绝访问，本身不等于封号 | 网页正常、只有 Claude Code 报错先核对[应用线路](./03-routing.md#check)；其余看[看懂封号提示](./notice.md#notice-403) |
 | Claude Code 提示 `organization disabled` | 先怀疑残留 API Key 覆盖了订阅 | 按[第 02 节](#config)重查配置 |
-| 模型拒答、内容警告 | 单次请求未处理，不是停用 | 改一下请求，留好通知并对照[看懂封号提示](./notice.md) |
+| 模型拒答、内容警告 | 单次请求触及安全护栏，不是停用 | 立刻调整请求，不要换着说法反复硬试；留好通知并对照[看懂封号提示](./notice.md) |
 | 收到停用邮件 / 网页提示停用 | 账号停用 | 按[申诉与退款](./07-appeal.md)一步步办 |
 | 人机验证 / 要求证件验证 | 验证，不是停用 | 看[验证排查](./05-account.md#verification-types)和[证件验证](./05-account.md#persona) |
+
+**内容安全护栏与专业研究验证通道：**逆向分析与渗透测试、批量提取模型推理链路（蒸馏）、生化高敏内容容易触发拦截甚至封禁；遇到单次拒答时不要换着说法反复试探。合规防御安全研究或生命科学专业研究者，可通过官方验证门户（[portal.anthropic.com](https://portal.anthropic.com/)）申请 [Cyber Verification Program](https://www.anthropic.com/news/cyber-verification-program) 或[生命科学项目通道](https://www.anthropic.com/news/open-call-guest-investigators-life-sciences)。
 
 <a id="related-faq-heading"></a>
 
@@ -225,20 +245,22 @@ Claude Code 默认上报使用指标和错误报告，按意愿决定关哪几�
 - <details>
   <summary>长时间运行、并发任务、额度用满后怎样安排？</summary>
 
-  限额不是封号。去 Claude 设置的用量页看一眼重置时间，等到重置再用，别反复重试。网页、桌面端和 Claude Code 共用同一份额度，换个入口也绕不过去，用多个账号绕限额更是使用政策禁止的。至于用满会不会封，目前说法不一：有人额度一刷新就用完、后来被封，也有人长期每周用满一直正常，没有明确证据表明用量是封号原因。平时留点余量只是稳妥做法，不是安全线。
+  限额不是封号。目前个人付费方案分为 Pro（$20/月）、Max（$100/月，原 Max 5x）与 Ultra（$200/月，原 Max 20x）；按官方定价页，已验证的 Ultra 账号已取消 5 小时限额，仅按每周总量控制，可在 Settings → Usage 核对是否还有 Current session 栏。达到限额时看一眼重置时间，等到重置再用，别反复重试。网页、桌面端和 Claude Code 共用同一份额度，用多个账号轮换绕限额违反使用政策。平时留点余量是稳妥习惯，但不是官方安全线。
 
   [去常见问题页看这一条](../faq.md#faq-usage-limits)
 
-  依据：编辑说明[goan999999 的工具与用量检查](https://x.com/goan999999/status/2108808846898819524) [3three 的 Claude 使用自检](https://x.com/3three_AI/status/2108033973138186519) [Claude 用量与长度限制](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work) [ponzi\_btc\_eth：额度一刷新就用完，后来被封](https://x.com/ponzi_btc_eth/status/2109100402885198159) [Enzozhz：东八区、中文环境，每周用满](https://x.com/Enzozhz/status/2083789810058101120)
+  依据：编辑说明[Claude 官网：Plans & pricing](https://claude.com/pricing) [goan999999 的工具与用量检查](https://x.com/goan999999/status/2108808846898819524) [3three 的 Claude 使用自检](https://x.com/3three_AI/status/2108033973138186519) [Claude 用量与长度限制](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work) [ponzi\_btc\_eth：额度一刷新就用完，后来被封](https://x.com/ponzi_btc_eth/status/2109100402885198159) [Enzozhz：东八区、中文环境，每周用满](https://x.com/Enzozhz/status/2083789810058101120)
 
   </details>
 - <details>
   <summary>模型拒答、内容警告和账号停用有什么区别？</summary>
 
-  这是程度完全不同的三回事。一次拒答只说明这次请求没被处理，不等于账号停用。收到正式警告或停用页面时，要看完整措辞才能判断。遇到这类情况，先调整请求内容，把实际收到的通知存下来，再对照报错表确认属于哪一种。
+  这是程度完全不同的三回事。一次拒答只说明这次请求没被处理，不等于账号停用；收到正式警告或停用页面时，要看完整措辞才能判断。逆向与渗透测试、批量提取模型推理（蒸馏）以及生化高敏内容容易触发安全拦截甚至封禁，遇到单次拒答不要换着说法反复硬试。合规防御安全研究或生命科学专业研究者，可通过官方验证门户（portal.anthropic.com）申请 Cyber Verification Program 或生命科学项目通道。
 
   [去常见问题页看这一条](../faq.md#faq-content-warnings)
 
-  依据：官方说明[Claude 官方警告与申诉说明](https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals)
+  依据：官方说明[Claude 官方警告与申诉说明](https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals) [Anthropic：Expanding the Cyber Verification Program](https://www.anthropic.com/news/cyber-verification-program) [Anthropic：生命科学客座研究者验证通道](https://www.anthropic.com/news/open-call-guest-investigators-life-sciences)
 
   </details>
+
+[步骤有误或过期？去 GitHub 公开仓反馈](https://github.com/claude403-com/claude403/issues/new/choose)
