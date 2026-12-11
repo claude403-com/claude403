@@ -1,0 +1,45 @@
+name: 封号潮 / 异常集中上报
+description: 记录近期集中出现的异常
+labels: ["ban-wave"]
+body:
+  - type: input
+    id: time
+    attributes:
+      label: 发生时间与时区
+    validations:
+      required: true
+  - type: textarea
+    id: message
+    attributes:
+      label: 完整报错或提示原文（请脱敏）
+    validations:
+      required: true
+  - type: input
+    id: account
+    attributes:
+      label: 套餐与账号使用时长
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: 客户端与网络出口类型
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: 是否已跑出口检测，结果怎样
+    validations:
+      required: true
+  - type: input
+    id: notes
+    attributes:
+      label: 补充说明
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已删掉真实邮箱、手机号、家庭或 VPS 公网 IP、订阅链接、密钥和截图里的个人信息。
+          required: true

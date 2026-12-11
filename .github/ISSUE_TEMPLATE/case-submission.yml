@@ -1,0 +1,53 @@
+name: 个人案例 / 申诉结果投稿
+description: 分享本人账号的经历
+labels: ["case-submission"]
+body:
+  - type: dropdown
+    id: status
+    attributes:
+      label: 账号当前状态
+      options:
+        - 正常使用
+        - 使用受限
+        - 已封禁
+        - 已恢复
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: timeline
+    attributes:
+      label: 时间线与经过
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 网络与客户端配置
+    validations:
+      required: true
+  - type: textarea
+    id: account
+    attributes:
+      label: 注册、登录和付费方式
+    validations:
+      required: true
+  - type: textarea
+    id: appeal
+    attributes:
+      label: 申诉与退款结果
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 公开原帖链接
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 这是我本人账号的一手经历。
+          required: true
+        - label: 我已删掉真实邮箱、手机号、家庭或 VPS 公网 IP、订阅链接、密钥和截图里的个人信息。
+          required: true

@@ -1,0 +1,29 @@
+name: 教程 / FAQ / 时间线纠错
+description: 指出文档中错误或过时的内容
+labels: ["docs"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: 涉及文件或章节
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 当前问题或过时之处
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: 建议修改与参考链接
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已删掉真实邮箱、手机号、家庭或 VPS 公网 IP、订阅链接、密钥和截图里的个人信息。
+          required: true

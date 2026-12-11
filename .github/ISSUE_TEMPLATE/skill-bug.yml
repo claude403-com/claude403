@@ -1,0 +1,41 @@
+name: Agent Skill 执行问题反馈
+description: 描述焚决 Skill 执行时遇到的问题
+labels: ["skill"]
+body:
+  - type: input
+    id: agent
+    attributes:
+      label: 使用的 Agent 工具
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: 操作系统
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: SKILL.md 版本号
+    validations:
+      required: true
+  - type: input
+    id: step
+    attributes:
+      label: 卡在哪一步
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: 实际现象与报错（请脱敏）
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已删掉真实邮箱、手机号、家庭或 VPS 公网 IP、订阅链接、密钥和截图里的个人信息。
+          required: true

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 出口检测（IP / DNS / WebRTC / IPv6 / 时区语言）
+    url: https://claude403.com/check/
+    about: 检查当前设备的出口和浏览器设置
+  - name: 在线阅读焚决教程
+    url: https://claude403.com/guide/
+    about: 查看完整配置步骤
+  - name: 浏览公开案例库
+    url: https://claude403.com/cases/
+    about: 按环境和处理结果筛选案例

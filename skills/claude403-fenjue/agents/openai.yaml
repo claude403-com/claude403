@@ -1,0 +1,4 @@
+interface:
+  display_name: "焚决"
+  short_description: "按焚决教程一步步配好 Claude 的网络和使用环境，在检测页验收。"
+  default_prompt: "用 $claude403-fenjue 帮我按焚决把 Claude 的使用环境配好。"
