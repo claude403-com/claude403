@@ -2,7 +2,7 @@
 name: claude403-fenjue
 description: 读者要按 claude403.com 的焚决教程配置 Claude 的网络和使用环境时使用，例如“帮我按焚决配好”“配一下 Claude 的网络环境”。
 metadata:
-  version: "2026.12.11"
+  version: "2026.12.12"
 ---
 
 # 焚决
