@@ -166,6 +166,7 @@ brew config | grep -i proxy
 
 - **会清掉**：登录凭据（含 macOS 钥匙串、Windows 凭据管理器、`~/.config/claude-code` 以及环境变量里残留的 `ANTHROPIC_*` / `CLAUDE_*`）、设备标识、缓存、日志、旧备份，以及浏览器里的 Claude 与 `stripe.com` 站点数据（清理 Stripe Link 缓存，如其他网站依赖 Stripe Link 可按需跳过）。
 - **不会丢**：会话历史默认保留由你决定；skills、插件和 `CLAUDE.md` 不动；`~/.claude.json` 备份后删除，之后只把 `mcpServers` 加回。
+- **换机迁移别整包复制**：换新电脑或迁移备份时，不要把旧机的 `~/.claude.json`（含 `machineID`、`userID` 与已登录账号记录）或桌面端应用数据目录整包复制过去，避免带入旧设备标识和旧号信息。
 
 交给 Agent 列出并清理 Claude 本地数据 用 Codex 或其他本地 Agent 执行，先只读列出并备份，等你确认再删
 
@@ -313,7 +314,7 @@ skills、plugins、hooks 目录、commands、CLAUDE.md，以及项目目录里�
 - <details>
   <summary>登录过受限账号的设备，是否必须重装或清空？</summary>
 
-  不用重装，按第一篇的做法清理就行。先清掉旧代理设置和钥匙串里的 Claude 凭据，再让 Codex 按 claude、anthropic 关键词把整台电脑扫一遍，顺手清掉各浏览器里 Claude 相关网站的 Cookie 和站点数据。电脑上 Claude Code 的设备标识存在 ~/.claude.json，桌面端的在它自己的应用数据目录里，都不绑硬件，清掉会重新生成；不清直接换号，服务端看到的就是同一台设备登了两个号。安卓 App 的设备标识绑定硬件，光清 App 数据换不掉。项目里的 CLAUDE.md、.claude 目录这类工作资料默认留着，删东西前先备份。删本地文件不会解除服务器限制，也没有明确证据表明能降低封号风险，主要是防止旧登录信息和新账号串用。
+  不用重装，按第一篇的做法清理就行。先清掉旧代理设置和钥匙串里的 Claude 凭据，再让 Codex 按 claude、anthropic 关键词把整台电脑扫一遍，顺手清掉各浏览器里 Claude 相关网站的 Cookie 和站点数据。电脑上 Claude Code 的设备标识存在 ~/.claude.json（含 machineID、userID 与已登录账号记录），桌面端的在应用数据目录（userData）里，都不绑硬件，清掉会重新生成；不清直接换号，或换机迁移时把这两处整包复制过去，服务端看到的就是同一台设备。手机端要区分平台：Anthropic Trust Center 子处理商列表包含 Sift，其开源 Android SDK（SiftScience/sift-android）会读取 SIM 卡国家码（getSimCountryIso）和按应用签名派生的 ANDROID\_ID，所以安卓端清数据或重装同签名应用换不掉设备标识；iOS 16+ 隐私限制不同，不暴露永久硬件 ID 且已收紧运营商国家接口，不要将两者混为一谈。项目里的 CLAUDE.md、.claude 目录这类工作资料默认留着，删东西前先备份。删本地文件不会解除服务器限制，也没有明确证据表明能降低封号风险，主要是防止旧登录信息和新账号串用。
 
   [去常见问题页看这一条](../faq.md#faq-old-device)
 

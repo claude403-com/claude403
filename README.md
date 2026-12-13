@@ -10,11 +10,50 @@ npx skills add claude403-com/claude403
 
 支持 Codex、Claude Code、Cursor 等兼容 Agent Skills 的本地工具。装完后重启工具，说「帮我按焚决配好」或调用 `claude403-fenjue`。也可以到 [焚决 Skill 页](https://claude403.com/skill/) 下载 ZIP。
 
+## 远程只读 MCP 接口（免登录）
+
+提供免登录、只读的 Streamable HTTP（JSON-RPC 2.0）端点：`https://claude403.com/api/mcp`（无需注册账号或申请密钥）。连进 Claude Code、Codex、Cursor 等客户端后，可实时查询本站教程、FAQ、封号提示、近期动态与公开脱敏案例。
+
+**Claude Code**
+
+```bash
+claude mcp add --transport http claude403 https://claude403.com/api/mcp
+```
+
+**Codex**
+
+```bash
+codex mcp add claude403 --url https://claude403.com/api/mcp
+```
+
+**Cursor / 通用客户端（JSON 配置）**
+
+```json
+{
+  "mcpServers": {
+    "claude403": {
+      "url": "https://claude403.com/api/mcp"
+    }
+  }
+}
+```
+
+提供 5 个只读工具：
+
+- `search_faq`：按关键词或分组检索常见问题短答及文档链接
+- `read_guide_section`：读取 7 篇教程与提示说明的目录或单节正文
+- `lookup_notice`：按错误码或提示关键词查询含义、排查步骤与官方链接
+- `latest_signals`：查询近期动态脉搏与官方时间线最新公告
+- `search_cases`：按公开筛选维度查询脱敏案例样本与站内链接
+
+完整接入说明见 [远程只读 MCP 接口说明](https://claude403.com/skill/#remote-mcp)。
+
 ## 网站在线工具
 
 - [出口检测](https://claude403.com/check/)（IP、DNS、WebRTC、IPv6、时区和语言自检）
 - [公开案例库](https://claude403.com/cases/)（按环境与处理结果筛选真实公开记录）
 - [在线版焚决教程](https://claude403.com/guide/)（替换参数后可一键复制）
+- [AI 完整摘要 (/llms-full.txt)](https://claude403.com/llms-full.txt)（与 [入口索引 (/llms.txt)](https://claude403.com/llms.txt) 配合，单文件汇总教程要点、FAQ 与时间线，供 AI 工具直接读取）
 
 ## 仓库目录
 
